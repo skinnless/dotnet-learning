@@ -1,6 +1,6 @@
 # Number Guessing Game
 
-A simple console-based number guessing game written in C#. The computer picks a secret number between 1 and 100, and you try to guess it within a limited number of attempts.
+A console-based number guessing game. The computer picks a secret number between 1 and 100, and you try to guess it within a limited number of attempts.
 
 ## Features
 
@@ -15,43 +15,20 @@ A simple console-based number guessing game written in C#. The computer picks a 
   - Best result (fewest attempts used to win)
   - Number of games won
 
-## How to Play
+## How to run
 
-1. Run the program.
-2. Enter a number between 1 and 100 when prompted.
-3. Use the “Too high!” / “Too low!” hints to guide your next guess.
-4. You win if you guess the secret number within 7 attempts.
-5. After each round you can choose to play again (`y`) or quit (`n`).
-6. When you quit, the program displays your statistics for the session.
-
-## Requirements
-
-- [.NET 6+](https://dotnet.microsoft.com/download) (or later)
-
-## Running the Game
-
-```bash
-# From the project directory
-dotnet run
+```zsh
+dotnet run --project GuessTheNumber
 ```
 
-Or build and run the executable:
+## Environment
 
-```bash
-dotnet build
-dotnet bin/Debug/net6.0/YourProjectName.dll   # adjust path/name as needed
-```
-
-## Project Structure
-
-```
-Program.cs          # Main game logic, play loop, and statistics
-```
+- .NET SDK 10.0.405
+- macOS 27.2.1
+- Apple M5 (arm64)
+- JetBrains Rider
 
 ## Notes
 
 - The game keeps track of every round’s result (attempts used, or -1 for a loss).
-- Statistics are calculated only from the current session (they are not saved between runs).
 - The “best result” is the smallest number of attempts used in any winning round.
-
-Enjoy the game!
