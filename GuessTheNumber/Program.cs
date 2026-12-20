@@ -1,11 +1,13 @@
-﻿int secretNumber = Random.Shared.Next(1, 101);
+﻿const int maxAttemptsCount = 7;
+int secretNumber = Random.Shared.Next(1, 101);
 Console.WriteLine(secretNumber);  // temporarily displaying for testing purposes
-int guessCount = 1;
+int attemptsCount = 1;
 while (true)
 {
-    if (guessCount > 7)
+    if (attemptsCount > maxAttemptsCount)
     {
         Console.WriteLine("You've lost! Better luck next time!");
+        Console.WriteLine($"Secret number is: {secretNumber}");
         break;
     }
     Console.Write("Enter your guess: ");
@@ -16,12 +18,14 @@ while (true)
         if (guess > secretNumber)
         {
             Console.WriteLine("Too high!");
-            guessCount++;
+            Console.WriteLine($"You have {maxAttemptsCount - attemptsCount} attempts!");
+            attemptsCount++;
         }
         else if (guess < secretNumber)
         {
             Console.WriteLine("Too low!");
-            guessCount++;
+            Console.WriteLine($"You have {maxAttemptsCount - attemptsCount} attempts!");
+            attemptsCount++;
         }
         else
         {
@@ -33,5 +37,6 @@ while (true)
     {
         Console.WriteLine("Error: incorrect input.");
         Console.WriteLine("Please enter a number between 1 and 100");
+        // Wrong input does not use limit
     }
 }
