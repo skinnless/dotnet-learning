@@ -70,24 +70,23 @@ static void ShowStatistics(List<int> results)
 {
     Console.WriteLine($"Total number of parties: {results.Count}");
     int minAttempts = 8;
-    int wonPartiesClount = 0;
+    int wonGamesClount = 0;
     foreach (int result in results)
     {
         if (result == -1)
         {
             continue;
         }
-
+        wonGamesClount++;
         if (result < minAttempts)
         {
             minAttempts = result;
-            wonPartiesClount++;
         }
     }
     Console.WriteLine($"Best result: {minAttempts}");
-    if (wonPartiesClount != 0)
+    if (wonGamesClount != 0)
     {
-        Console.WriteLine($"Parties won: {wonPartiesClount}");
+        Console.WriteLine($"Parties won: {wonGamesClount}");
     }
     else
     {
