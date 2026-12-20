@@ -30,7 +30,6 @@ static int PlayRound()
 {
     const int maxAttemptsCount = 7;
     int secretNumber = Random.Shared.Next(1, 101);
-    Console.WriteLine(secretNumber);  // temporarily displaying for testing purposes
     int currentAttemptNumber = 1;
     while (true)
     {
@@ -45,23 +44,18 @@ static int PlayRound()
         bool isNumberValid = int.TryParse(rawGuess, out int guess);
         if (isNumberValid && guess >= 1 && guess <= 100)
         {
-            if (guess > secretNumber)
-            {
-                Console.WriteLine("Too high!");
-                PrintRemainingAttempts(maxAttemptsCount, currentAttemptNumber);
-                currentAttemptNumber++;
-            }
-            else if (guess < secretNumber)
-            {
-                Console.WriteLine("Too low!");
-                PrintRemainingAttempts(maxAttemptsCount, currentAttemptNumber);
-                currentAttemptNumber++;
-            }
-            else
+            
+            if (guess == secretNumber)
             {
                 Console.WriteLine("You nailed it!");
                 return currentAttemptNumber;
             }
+            
+            string message = (guess > secretNumber) ? "Too high!" : "Too low!";
+            Console.WriteLine(message);
+            PrintRemainingAttempts(maxAttemptsCount, currentAttemptNumber);
+            currentAttemptNumber++;
+            
         }
         else
         {
@@ -75,7 +69,8 @@ static int PlayRound()
 static void ShowStatistics(List<int> results)
 {
     Console.WriteLine($"Total number of parties: {results.Count}");
-    int minAttempts = results[0];
+    int minAttempts = 8;
+    int wonPartiesClount = 0;
     foreach (int result in results)
     {
         if (result == -1)
@@ -86,7 +81,16 @@ static void ShowStatistics(List<int> results)
         if (result < minAttempts)
         {
             minAttempts = result;
+            wonPartiesClount++;
         }
     }
     Console.WriteLine($"Best result: {minAttempts}");
+    if (wonPartiesClount != 0)
+    {
+        Console.WriteLine($"Parties won: {wonPartiesClount}");
+    }
+    else
+    {
+        Console.WriteLine("No won parties :(");
+    }
 }
