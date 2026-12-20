@@ -18,3 +18,8 @@ if (isNumberValid)
         Console.WriteLine("You nailed it!");
     }
 }
+else
+{
+    Console.WriteLine("Error: incorrect input.");
+    Console.WriteLine("Please enter a number between 1 and 100");
+}
