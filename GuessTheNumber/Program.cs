@@ -1,13 +1,25 @@
-﻿
-int result = PlayRound();
-if (result != -1)
+﻿List<int> gameResults = new List<int>();
+while (true)
 {
-    Console.WriteLine($"Won in {result} attempts");
+    int result = PlayRound();
+    gameResults.Add(result);
+    if (result != -1)
+    {
+        Console.WriteLine($"Won in {result} attempts");
+    }
+    else
+    {
+        Console.WriteLine("Lost");
+    }
+    Console.Write("Play again? (y/n) ");
+    string? selectedOption = Console.ReadLine();
+    if (selectedOption != "y")
+    {
+        ShowStatistics(gameResults);
+        break;
+    }
 }
-else
-{
-    Console.WriteLine("Lost");
-}
+
 
 static void PrintRemainingAttempts(int max, int current)
 {
@@ -58,4 +70,23 @@ static int PlayRound()
             // Wrong input does not use limit
         }
     }
+}
+
+static void ShowStatistics(List<int> results)
+{
+    Console.WriteLine($"Total number of parties: {results.Count}");
+    int minAttempts = results[0];
+    foreach (int result in results)
+    {
+        if (result == -1)
+        {
+            continue;
+        }
+
+        if (result < minAttempts)
+        {
+            minAttempts = result;
+        }
+    }
+    Console.WriteLine($"Best result: {minAttempts}");
 }
