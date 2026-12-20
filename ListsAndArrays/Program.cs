@@ -5,10 +5,40 @@ numbers.Add(18);
 numbers.Add(69);
 numbers.Add(33);
 
-int sum = 0;
-foreach (var number in numbers)
+Console.WriteLine(SumOf(numbers));
+
+static int SumOf(List<int> list)
 {
-    sum += number;
-    Console.WriteLine(number);
+    int sum = 0;
+    foreach (var item in list)
+    {
+        sum += item;
+    }
+
+    return sum;
 }
-Console.WriteLine(sum);
+
+List<string> words = new List<string> { "apple", "pear", "apple", "plum", "pear", "apple" };
+Dictionary<string, int> counts = new Dictionary<string, int>();
+
+foreach (string word in words)
+{
+    if (counts.ContainsKey(word))
+    {
+        counts[word] += 1;
+    }
+    else
+    {
+        counts[word] = 1;
+    }
+}
+
+Console.WriteLine(counts["apple"]);
+if (counts.ContainsKey("kiwi")) 
+{
+    Console.WriteLine(counts["kiwi"]);
+}
+else
+{
+    Console.WriteLine("Kiwi not found");
+}
