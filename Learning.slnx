@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="ControlFlowPlayground/ControlFlowPlayground.csproj" />
   <Project Path="HelloDotnet/HelloDotnet.csproj" />
+  <Project Path="ListsAndArrays/ListsAndArrays.csproj" />
   <Project Path="TypesPlayground/TypesPlayground.csproj" />
 </Solution>
